@@ -317,7 +317,7 @@
                   <img src="/src/views/portfolio/icons/yomeow.png" alt="Foto de Marco" class="w-full h-full object-cover"/>
                   </div>
                   <div class="text-[#333] font-sans text-[15px] leading-[1.6] flex flex-col gap-4 max-w-[550px]">
-                    <p>Soy estudiante de Ingeniería en Sistemas Computacionales en el Instituto Tecnológico de Culiacán, apasionado por el desarrollo web y con un fuerte interés en seguir creciendo como desarrollador full-stack.</p>
+                    <p>Soy estudiante de Ingeniería en Sistemas Computacionales en el Instituto Tecnológico de Culiacán, apasionado por el desarrollo web y con un fuerte interés en seguir creciendo y aprendiendo mas en las áreas de ciencia de datos e inteligencia artificial.</p>
                     <p>Me gusta participar en el proceso lógico de construcción de un producto: entender cómo funciona el backend, estructurar bases de datos robustas y convertir esa lógica en una experiencia interactiva funcional para el usuario.</p>
                     <p>Me considero una persona curiosa, autodidacta y responsable. Siempre mantengo la disposición para investigar nuevas herramientas, aprender tecnologías desde cero y mejorar la arquitectura del código con cada nuevo desafío.</p>
                   </div>
