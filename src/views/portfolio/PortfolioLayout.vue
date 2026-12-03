@@ -498,7 +498,7 @@
                       <div class="flex justify-between items-center text-[#f4efe1] font-sans font-bold text-[10px] px-1 min-w-0">
                         <span class="truncate pr-2 sm:pr-4 flex items-center gap-1 min-w-0">
                           <span class="bg-[#c8b99c] text-[#222] px-[2px] border border-[#222] text-[8px] flex items-center h-[12px] mt-[-1px] flex-shrink-0">▒</span> 
-                          <span class="truncate">0{{ currentImageIndex + 1 }}_IMAGEN.WEBP</span>
+                          <span class="truncate">0{{ currentImageIndex + 1 }}_{{ selectedProject.galeria[currentImageIndex]?.tipo === 'video' ? 'VIDEO.MP4' : 'IMAGEN.WEBP' }}</span>
                         </span>
                         <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
                           <span>0{{ currentImageIndex + 1 }} / 0{{ selectedProject.galeria.length }}</span>
@@ -511,7 +511,9 @@
                       
                       <!-- Área de la imagen fondo NEGRO puro y clickeable en cualquier parte -->
                       <div @click="openGalleryModal" class="bg-black border-[2px] border-[#222] h-[250px] sm:h-[300px] md:h-[450px] flex justify-center items-center overflow-hidden relative shadow-[inset_4px_4px_10px_rgba(0,0,0,0.6)] cursor-pointer group">
-                        <img :src="selectedProject.galeria[currentImageIndex]?.url || selectedProject.imagen" class="h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-105" />
+                        <iframe v-if="selectedProject.galeria[currentImageIndex]?.tipo === 'youtube'" :src="selectedProject.galeria[currentImageIndex].url" :title="selectedProject.galeria[currentImageIndex].caption" class="h-full w-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        <video v-else-if="selectedProject.galeria[currentImageIndex]?.tipo === 'video'" :src="selectedProject.galeria[currentImageIndex].url" controls class="h-full w-full object-contain p-2" @click.stop></video>
+                        <img v-else :src="selectedProject.galeria[currentImageIndex]?.url || selectedProject.imagen" class="h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-105" />
                         <button class="absolute bottom-3 right-3 bg-[#eadabd] border-[2px] border-[#222] text-[#222] px-2 sm:px-3 py-1 font-sans text-[10px] sm:text-[12px] font-bold shadow-[2px_2px_0px_rgba(0,0,0,0.3)] flex items-center gap-1 transition-transform group-hover:scale-110 pointer-events-none">
                           <span class="text-[14px] mt-[-2px]">⌕</span> Ampliar
                         </button>
@@ -526,7 +528,8 @@
                                 @click="selectImage(idx)" 
                                 :class="['flex flex-col items-center border-[2px] p-1 flex-shrink-0 transition-colors cursor-pointer min-w-[60px] sm:min-w-[70px] md:min-w-[90px]', currentImageIndex === idx ? 'bg-[#98bca8] border-[#16483c]' : 'bg-[#f4efe1] border-[#222] hover:bg-[#eae1c8]']">
                           <div class="w-full h-[35px] sm:h-[40px] md:h-[50px] bg-white border border-[#222] flex justify-center items-center overflow-hidden mb-1">
-                            <img :src="img.url" class="max-w-full max-h-full object-cover" />
+                            <video v-if="img.tipo === 'video'" :src="img.url" class="max-w-full max-h-full object-cover"></video>
+                            <img v-else :src="img.thumbnail || img.url" class="max-w-full max-h-full object-cover" />
                           </div>
                           <span :class="['font-sans font-bold text-[10px]', currentImageIndex === idx ? 'text-[#16483c]' : 'text-[#444]']">0{{ idx + 1 }}</span>
                         </button>
@@ -683,8 +686,9 @@
 
           <!-- BOTONES FINALES DE LA VISTA (Fuera del flujo de la línea de tiempo) -->
           <div class="w-full max-w-[900px] mx-auto pl-8 md:pl-0 flex flex-col sm:flex-row gap-4 pt-8 border-t-2 border-dashed border-[#a3957a] fade-in-section">
-            <button @click="openExternal(selectedProject.repoUrl)" class="btn-retro-primary font-['VT323'] !text-[24px] !px-8 !py-1.5 flex items-center justify-center gap-2 cursor-pointer outline-none w-full sm:w-auto">
-              <span class="text-[18px] font-sans font-bold"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#000000"><path d="M6,17L1,12L6,7L7.4,8.4L3.83,12L7.4,15.6L6,17Zm4.45,3.3l-1.9-0.6l5-16l1.9,0.6l-5,16ZM18,17l-1.4-1.4L20.18,12L16.6,8.4L18,7l5,5l-5,5Z"/></svg></span> Ver repositorio
+            <button v-if="selectedProject.paginaUrl || selectedProject.repoUrl" @click="openExternal(selectedProject.paginaUrl || selectedProject.repoUrl)" class="btn-retro-primary font-['VT323'] !text-[24px] !px-8 !py-1.5 flex items-center justify-center gap-2 cursor-pointer outline-none w-full sm:w-auto">
+              <span class="text-[18px] font-sans font-bold"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#000000"><path d="M6,17L1,12L6,7L7.4,8.4L3.83,12L7.4,15.6L6,17Zm4.45,3.3l-1.9-0.6l5-16l1.9,0.6l-5,16ZM18,17l-1.4-1.4L20.18,12L16.6,8.4L18,7l5,5l-5,5Z"/></svg></span>
+              {{ selectedProject.paginaUrl ? 'Ver página web' : 'Ver repositorio' }}
             </button>
             <button @click="cerrarProyecto" class="btn-retro-secondary font-['VT323'] !text-[24px] !px-8 !py-1.5 flex items-center justify-center gap-2 cursor-pointer outline-none w-full sm:w-auto">
               <span class="text-[16px]"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#000000"><path d="M7,19V17h7.1q1.57,0 2.74-1T18,13.5T16.84,11T14.1,10H7.8l2.6,2.6L9,14L4,9L9,4l1.4,1.4L7.8,8h6.3q2.43,0 4.16,1.57T20,13.5t-1.74,3.93Q16.53,19 14.1,19H7Z"/></svg></span> Volver a proyectos
@@ -901,7 +905,9 @@
             <button @click.stop="nextImage" class="absolute right-2 md:right-6 top-1/2 transform -translate-y-1/2 bg-[#eadabd] border-[2px] border-[#222] text-[#222] w-[30px] sm:w-[35px] h-[30px] sm:h-[35px] flex items-center justify-center font-bold shadow-[2px_2px_0px_rgba(0,0,0,0.4)] active:translate-y-[2px] active:shadow-none z-10 cursor-pointer transition-transform hover:scale-110"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" height="48px" width="48px" fill="#000000"><path d="M20,34V14L30,24L20,34Z"/></svg></button>
             
             <div @click.self="closeGalleryModal" class="bg-black border-[3px] border-[#222] w-[95%] sm:w-[85%] h-[85%] flex justify-center items-center shadow-[inset_4px_4px_10px_rgba(0,0,0,0.6),2px_2px_0px_rgba(255,255,255,0.1)] p-2 cursor-pointer group">
-               <img @click.stop :src="selectedProject.galeria[currentImageIndex]?.url || selectedProject.imagen" class="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-105" />
+               <iframe v-if="selectedProject.galeria[currentImageIndex]?.tipo === 'youtube'" :src="selectedProject.galeria[currentImageIndex].url" :title="selectedProject.galeria[currentImageIndex].caption" class="w-full h-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+               <video v-else-if="selectedProject.galeria[currentImageIndex]?.tipo === 'video'" @click.stop :src="selectedProject.galeria[currentImageIndex].url" controls class="max-w-full max-h-full"></video>
+               <img v-else @click.stop :src="selectedProject.galeria[currentImageIndex]?.url || selectedProject.imagen" class="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-105" />
             </div>
             
             <p class="font-mono text-[#eaaa54] text-[11px] sm:text-[12px] md:text-[14px] mt-4 text-center px-4 sm:px-8 bg-[#0a1e19] border-[1px] border-[#0e2b23] p-1 shadow-[inset_1px_1px_2px_rgba(0,0,0,0.5)]">
@@ -1114,83 +1120,111 @@ const proyectos = [
     id: 1, 
     titulo: 'NetHogareña.exe', 
     categoria: 'web', 
-    descripcionCorta: 'Plataforma de servicios',
-    descripcion: 'Plataforma full-stack interactiva que conecta propietarios con técnicos locales, operando bajo un modelo de suscripción con base de datos en PostgreSQL.', 
+    descripcionCorta: 'Servicios para el hogar',
+    descripcion: 'Plataforma web que conecta hogares de Culiacán con técnicos de plomería, electricidad, cerrajería y mantenimiento general. Incluye perfiles, búsqueda y contratación de servicios, pagos y reseñas.',
     imagen: imgNetHogarena,
     galeria: [
-      { url: imgNetHogarena, caption: 'Dashboard principal y vista de usuario.' },
-      { url: imgNetHogarena, caption: 'Sistema de filtrado y búsqueda de técnicos.' },
-      { url: imgNetHogarena, caption: 'Panel de reportes financieros interactivos.' },
-      { url: imgNetHogarena, caption: 'Ajustes y configuración de perfil de usuario.' }
+      { tipo: 'youtube', url: 'https://www.youtube-nocookie.com/embed/vnXOdmrfGXo', thumbnail: 'https://img.youtube.com/vi/vnXOdmrfGXo/hqdefault.jpg', caption: 'Demostración de NetHogareña.' }
     ],
-    stack: ['Vue.js', 'Node.js', 'PostgreSQL', 'Supabase'],
-    infoExtra: 'El desarrollo de NetHogareña surgió de la necesidad de conectar de manera segura y rápida a técnicos con clientes. El sistema cuenta con autenticación, manejo de roles y un sistema de suscripción base.',
+    stack: ['Vue.js', 'Supabase'],
+    infoExtra: 'NetHogareña es un proyecto académico desarrollado en equipo para Ingeniería en Sistemas Computacionales en el Instituto Tecnológico de Culiacán. La plataforma conecta clientes con técnicos locales, permite gestionar perfiles y servicios, e incluye funciones de autenticación, pagos, reseñas y notificaciones. La búsqueda por geolocalización quedó como mejora pendiente.',
     caracteristicas: [
-      'Roles de usuario separados (Cliente / Técnico)',
-      'Políticas de seguridad a nivel de fila (RLS) en Supabase',
-      'Alertas automatizadas vía Discord Webhooks'
+      'Registro, inicio de sesión y roles para clientes y técnicos',
+      'Perfiles de técnicos y gestión de servicios',
+      'Pagos con comisión del 6% por servicio',
+      'Reseñas y calificaciones después del servicio',
+      'Panel de administración para gestionar la plataforma',
+      'Notificaciones y actualizaciones del servicio',
+      'Geolocalización de técnicos: pendiente de implementar'
     ],
-    repoUrl: 'https://github.com/MarVin717p/Proyecto-nethogarena'
+    paginaUrl: 'https://nethogar.online/'
   },
   { 
     id: 2, 
     titulo: 'IDNTY_Store.exe', 
     categoria: 'web', 
-    descripcionCorta: 'E-commerce freelance',
-    descripcion: 'Desarrollo web freelance para una marca de ropa. Construcción completa de la base de código, esquemas relacionales y despliegue final en la nube.', 
+    descripcionCorta: 'Moda conectada con QR único',
+    descripcion: 'Aplicación web para la experiencia digital de la marca de moda IDNTY. Cada prenda cuenta con un código QR único que permite reclamarla y vincularla al clóset digital del usuario.',
     imagen: imgIdnty,
     galeria: [
-      { url: imgIdnty, caption: 'Vista del catálogo y carrito de compras.' },
-      { url: imgIdnty, caption: 'Pasarela de pago y detalle de envíos.' }
+      { url: imgIdnty, caption: 'IDNTY: experiencia de moda conectada.' }
     ],
-    stack: ['React', 'Node.js', 'MySQL'],
-    infoExtra: 'Proyecto desarrollado bajo contrato para digitalizar el catálogo de ventas de la marca IDNTY, incluyendo el diseño de la base de datos hasta el despliegue del proyecto al cliente.',
+    stack: ['Vue.js 3', 'Node.js', 'Supabase'],
+    infoExtra: 'Desarrollé la aplicación web MVP de IDNTY para conectar prendas físicas con una experiencia digital. Los usuarios pueden registrarse, escanear el QR único de una prenda y reclamarla en su clóset digital. La plataforma también incluye publicación y exploración de prendas de segunda mano, así como un foro de comunidad. Por solicitud del cliente, se retiró la funcionalidad de avatares.',
     caracteristicas: [
-      'Gestión de inventario en tiempo real',
-      'Esquemas relacionales optimizados para productos y tallas',
-      'Despliegue escalable en la nube'
+      'Autenticación y perfiles de usuario con Supabase',
+      'Escaneo de QR único para reclamar cada prenda',
+      'Clóset digital con historial y detalles de las prendas',
+      'Un solo propietario por prenda reclamada',
+      'Marketplace de reventa entre usuarios con contacto directo',
+      'Foro de comunidad con publicaciones categorizadas',
+      'Seguridad de datos con políticas RLS',
+      'Interfaz responsive con enfoque mobile-first',
+      'Avatares eliminados por solicitud del cliente'
     ],
-    repoUrl: 'https://github.com/MarVin717p'
+    paginaUrl: 'https://idnty.digital/'
   },
   { 
     id: 3, 
     titulo: 'Lummy.exe', 
     categoria: 'juegos', 
-    descripcionCorta: 'Juego educativo',
-    descripcion: 'Juego de matemáticas y lectoescritura desarrollado en Unity desde cero, enfocado en un diseño visual y codificado por colores para mantener la atención de los niños.', 
+    descripcionCorta: 'Videojuego educativo gamificado',
+    descripcion: 'Software educativo desarrollado en Unity para apoyar la alfabetización inicial y el pensamiento lógico-matemático de estudiantes de primaria, mediante actividades lúdicas contextualizadas en la vida cotidiana y el entorno rural de Sinaloa.',
     imagen: imgLummy,
     galeria: [
-      { url: imgLummy, caption: 'Interfaz principal diseñada con psicología de color para niños.' },
-      { url: imgLummy, caption: 'Nivel 1: Asociación de figuras y números.' }
+      { tipo: 'youtube', url: 'https://www.youtube-nocookie.com/embed/1k_7tl6UeMo', thumbnail: 'https://img.youtube.com/vi/1k_7tl6UeMo/hqdefault.jpg', caption: 'Video promocional de Lummy.' },
+      { tipo: 'youtube', url: 'https://www.youtube-nocookie.com/embed/mCapiGb9M7w', thumbnail: 'https://img.youtube.com/vi/mCapiGb9M7w/hqdefault.jpg', caption: 'Gameplay de Lummy.' },
+      { url: imgLummy, caption: 'Lummy: aprendizaje mediante juego y contexto local.' }
     ],
     stack: ['Unity', 'C#'],
-    infoExtra: 'Este proyecto interactivo fue diseñado pensando exclusivamente en niños de etapa preescolar, facilitando el aprendizaje de los números y letras a través de la gamificación.',
+    infoExtra: 'Lummy es un proyecto académico de software educativo creado para apoyar el aprendizaje de lectura inicial y matemáticas en estudiantes de primaria. Sus actividades utilizan elementos familiares de Sinaloa para acercar conceptos como conteo, operaciones y lectura al contexto de los niños. El proyecto combina gamificación, niveles progresivos y retroalimentación inmediata. Se desarrolló con Unity y C# y se evaluó mediante una intervención educativa con pruebas antes y después de su uso.',
     caracteristicas: [
-      'Diseño visual UI/UX adaptado a infantes',
-      'Sistemas de recompensas visuales',
-      'Desarrollado desde cero aprendiendo C# y Unity'
+      'Actividades de alfabetización inicial y comprensión lectora',
+      'Ejercicios de conteo, operaciones y razonamiento lógico-matemático',
+      'Gamificación con niveles progresivos y recompensas',
+      'Elementos gráficos y narrativos inspirados en el entorno de Sinaloa',
+      'Desarrollado con Unity y C#',
+      'Evaluación educativa con pruebas pretest y postest',
+      'Primer lugar en la Feria de Ingenierías del TecNM campus Culiacán'
     ],
-    repoUrl: 'https://github.com/MarVin717p'
   },
   { 
     id: 4, 
     titulo: 'Compilador_Akirani.exe', 
     categoria: 'software', 
-    descripcionCorta: 'Compilador en Java',
-    descripcion: 'Analizador léxico y sintáctico hecho desde cero en Java para procesar y evaluar código. Un proyecto complejo de estructura de datos.', 
+    descripcionCorta: 'Compilador de lenguaje propio',
+    descripcion: 'Compilador para Akirani, un lenguaje propio. Incluye reconocimiento de tokens, análisis sintáctico y semántico, validación de tipos y generación de código intermedio en forma de triples.',
     imagen: imgMenuCompilador,
     galeria: [
-      { url: imgMenuCompilador, caption: 'Ejecución del análisis léxico en consola.' },
-      { url: imgMenuCompilador, caption: 'Árbol sintáctico de evaluación.' }
+      { url: imgMenuCompilador, caption: 'Compilador Akirani desarrollado en Java.' }
     ],
     stack: ['Java', 'Estructuras de Datos'],
-    infoExtra: 'Desarrollo de un compilador completo desde cero, implementando análisis léxico, sintáctico y semántico para un lenguaje propio.',
+    infoExtra: `Akirani es un lenguaje de programación pequeño diseñado para este proyecto. Su compilador reconoce tokens, analiza la estructura del programa, verifica declaraciones y tipos, y genera una representación intermedia mediante triples.
+
+Gramática simplificada (BNF):
+Program ::= "class" Identifier VarDeclaration* "{" Statement* "}"
+VarDeclaration ::= Type Identifier ";"
+Type ::= "boolean" | "int"
+Statement ::= "{" Statement* "}"
+            | "while" "(" Expression ")" Statement
+            | "println" "(" Expression ")" ";"
+            | Identifier "=" Expression ";"
+Expression ::= Operand [ Operator Operand ]
+Operand ::= Identifier | Integer | "true" | "false"
+Operator ::= "<" | "+" | "-" | "*"
+Identifier ::= Letter (Letter | Digit)*
+Integer ::= Digit+
+
+El análisis semántico detecta variables duplicadas o no declaradas y operaciones con tipos incompatibles. El código intermedio representa asignaciones y operaciones con triples.`,
     caracteristicas: [
-      'Generación de tokens',
-      'Árboles de sintaxis abstracta',
-      'Manejo de errores en tiempo de compilación'
+      'Analizador léxico para palabras reservadas, identificadores y números',
+      'Parser que valida la gramática y construye el análisis sintáctico',
+      'Análisis semántico: variables declaradas y compatibilidad de tipos',
+      'Soporta tipos int y boolean, asignaciones, while y println',
+      'Generación de código intermedio usando triples',
+      'Mensajes de error para código inválido o inconsistencias semánticas'
     ],
-    repoUrl: 'https://github.com/MarcoVinicio'
+    repoUrl: 'https://github.com/MarVin717p/Compilador_Akirani'
   }
 ]
 
