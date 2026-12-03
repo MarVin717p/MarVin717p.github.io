@@ -60,7 +60,7 @@
                 
                 <div class="flex flex-wrap gap-4 mt-2">
                   <button @click="handleScroll('proyectos')" class="btn-retro-primary font-['VT323'] !text-[20px] sm:!text-[22px] !px-6 sm:!px-8 !py-1 cursor-pointer flex items-center justify-center gap-2 outline-none relative z-30">
-                    <span class="text-[16px] sm:text-[18px] mt-[2px]">▶</span> Ver proyectos
+                    <span class="text-[16px] sm:text-[18px] mt-[2px]"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" height="20px" width="20px" fill="#FFFFFF"><path d="M13.35,15.35Q13.5,15.21 13.5,15t-0.15-0.35T13,14.5t-0.35,0.15T12.5,15t0.15,0.35T13,15.5t0.35-0.15Zm2,0Q15.5,15.21 15.5,15t-0.15-0.35T15,14.5t-0.35,0.15T14.5,15t0.15,0.35T15,15.5t0.35-0.15Zm2,0Q17.5,15.21 17.5,15t-0.15-0.35T17,14.5t-0.35,0.15T16.5,15t0.15,0.35T17,15.5t0.35-0.15ZM4.5,17q-0.62,0-1.06-0.44T3,15.5V4.5Q3,3.88 3.44,3.44T4.5,3h11q0.62,0 1.06,0.44T17,4.5V9.88q-0.36-0.12-0.73-0.21T15.5,9.54V4.5H4.5v11H9.52q0.04,0.41 0.12,0.78T9.85,17H4.5Zm0-2q0,0.15 0,0.27t0,0.23V4.5V9.54q0-0.03 0-0.03t0-0.01t0,1.61T4.5,15ZM6,14H9.58q0.08-0.4 0.21-0.77t0.29-0.73H6V14Zm0-3.25h5.5q0.54-0.42 1.17-0.72T14,9.6V9.25H6v1.5ZM6,7.5h8V6H6V7.5ZM15,19q-1.66,0-2.83-1.17T11,15t1.17-2.83T15,11t2.83,1.17T19,15t-1.17,2.83T15,19Z"/></svg></span> Ver proyectos
                   </button>
                   <button @click="handleScroll('contacto')" class="btn-retro-secondary font-['VT323'] !text-[20px] sm:!text-[22px] !px-4 sm:!px-6 !py-1 cursor-pointer flex items-center justify-center gap-2 outline-none relative z-30">
                     <img :src="imgContactar" alt="Contactar" class="w-[24px] sm:w-[28px] h-[24px] sm:h-[28px] object-contain mt-[1px]" /> Contactar
@@ -302,7 +302,7 @@
               <div class="w-full bg-[#d6c7b3] border-[2px] border-[#222] p-[6px] shadow-[8px_8px_0px_rgba(0,0,0,0.15)] flex flex-col mb-16 relative z-10 fade-in-section" style="transition-delay: 0.1s">
                 <div class="bg-[#16483c] border-[2px] border-[#222] text-white px-3 h-[38px] flex justify-between items-center mb-[6px] shadow-[inset_2px_2px_0px_rgba(255,255,255,0.15),inset_-2px_-2px_0px_rgba(0,0,0,0.3)] min-w-0">
                   <div class="flex items-center gap-2 font-['VT323'] text-[20px] sm:text-[22px] tracking-wide text-[#f4efe1] mt-[2px] min-w-0">
-                    <span class="bg-[#eadecd] text-[#222] border border-[#222] text-xs px-1 py-[1px] leading-none flex-shrink-0">📄</span> 
+                    <img src="/src/views/portfolio/icons/menuInicio_sobreMi.webp" alt="Sobre mí image" class="w-4 h-4 object-contain flex-shrink-0"/>
                     <span class="truncate">Descripción.txt</span>
                   </div>
                   <div class="flex gap-[4px] flex-shrink-0">
@@ -312,7 +312,10 @@
                   </div>
                 </div>
                 <div class="bg-[#f5eedf] border-[2px] border-[#222] flex flex-col md:flex-row p-4 sm:p-6 md:p-8 gap-8 items-center md:items-start shadow-[inset_2px_2px_0px_#fff,inset_-2px_-2px_0px_#d1c2ac] mb-[6px]">
-                  <div class="w-[200px] h-[200px] md:w-[240px] md:h-[240px] flex-shrink-0 bg-[#eadecd] border-2 border-dashed border-[#a49372] shadow-inner flex flex-col items-center justify-center rounded-sm"><span class="font-sans text-[#888] font-bold text-sm text-center px-4">[ IMG ]</span></div>
+                  <!-- Contenedor de tu imagen -->
+                  <div class="w-[200px] h-[200px] md:w-[240px] md:h-[240px] flex-shrink-0 bg-[#eadecd] border-[2px] border-[#222] shadow-[inset_2px_2px_0px_#a49372] overflow-hidden rounded-sm">
+                  <img src="/src/views/portfolio/icons/yomeow.png" alt="Foto de Marco" class="w-full h-full object-cover"/>
+                  </div>
                   <div class="text-[#333] font-sans text-[15px] leading-[1.6] flex flex-col gap-4 max-w-[550px]">
                     <p>Soy estudiante de Ingeniería en Sistemas Computacionales en el Instituto Tecnológico de Culiacán, apasionado por el desarrollo web y con un fuerte interés en seguir creciendo como desarrollador full-stack.</p>
                     <p>Me gusta participar en el proceso lógico de construcción de un producto: entender cómo funciona el backend, estructurar bases de datos robustas y convertir esa lógica en una experiencia interactiva funcional para el usuario.</p>
@@ -328,7 +331,7 @@
                 <div class="relative mb-16 flex flex-col md:flex-row md:items-start gap-4 md:gap-6 z-10 fade-in-section">
                   <div class="absolute left-[-35px] md:left-[-30px] top-4 w-6 h-6 bg-[#eadecd] border-[4px] border-[#222] rounded-full shadow-[inset_2px_2px_0px_#fff,2px_2px_0px_rgba(0,0,0,0.15)] flex items-center justify-center z-20"><div class="w-[8px] h-[8px] bg-[#16483c] rounded-full"></div></div>
                   <div class="mt-2 md:mt-0 flex-shrink-0 bg-[#d6c7b3] border-[2px] border-[#222] p-[4px] shadow-[4px_4px_0px_rgba(0,0,0,0.15)] w-full md:w-[200px] relative z-10">
-                    <div class="bg-[#f5eedf] border-[2px] border-[#222] px-2 py-1.5 flex items-center gap-3 shadow-[inset_2px_2px_0px_#fff,inset_-2px_-2px_0px_#d1c2ac] h-full"><span class="text-xl leading-none">🗓️</span><span class="font-['VT323'] text-[20px] leading-none text-[#222] uppercase font-bold tracking-wide mt-1">ABR 2026 - <br>20 MAY 2026</span></div>
+                    <div class="bg-[#f5eedf] border-[2px] border-[#222] px-2 py-1.5 flex items-center gap-3 shadow-[inset_2px_2px_0px_#fff,inset_-2px_-2px_0px_#d1c2ac] h-full"><span class="text-xl leading-none"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#000000"><path d="M5,22q-0.83,0-1.41-0.59T3,20V6Q3,5.18 3.59,4.59T5,4H6V2H8V4h8V2h2V4h1q0.83,0 1.41,0.59Q21,5.18 21,6V20q0,0.82-0.59,1.41T19,22H5Zm0-2H19V10H5V20ZM5,8H19V6H5V8ZM5,8V6V8Zm7,6q-0.42,0-0.71-0.29Q11,13.43 11,13t0.29-0.71T12,12t0.71,0.29T13,13t-0.29,0.71T12,14ZM7.29,13.71Q7,13.43 7,13t0.29-0.71T8,12t0.71,0.29T9,13T8.71,13.71T8,14q-0.42,0-0.71-0.29ZM16,14q-0.42,0-0.71-0.29Q15,13.43 15,13t0.29-0.71T16,12q0.43,0 0.71,0.29T17,13t-0.29,0.71T16,14Zm-4,4q-0.42,0-0.71-0.29Q11,17.43 11,17t0.29-0.71T12,16t0.71,0.29T13,17t-0.29,0.71T12,18ZM7.29,17.71Q7,17.43 7,17t0.29-0.71T8,16t0.71,0.29T9,17T8.71,17.71T8,18q-0.42,0-0.71-0.29ZM16,18q-0.42,0-0.71-0.29Q15,17.43 15,17t0.29-0.71T16,16q0.43,0 0.71,0.29T17,17t-0.29,0.71T16,18Z"/></svg></span><span class="font-['VT323'] text-[20px] leading-none text-[#222] uppercase font-bold tracking-wide mt-1">ABR 2026 - <br>20 MAY 2026</span></div>
                   </div>
                   <div class="flex-grow bg-[#d6c7b3] border-[2px] border-[#222] p-[6px] shadow-[6px_6px_0px_rgba(0,0,0,0.15)] relative z-10 w-full">
                     <div class="bg-[#f5eedf] border-[2px] border-[#222] h-full shadow-[inset_2px_2px_0px_#fff,inset_-2px_-2px_0px_#d1c2ac] relative p-4 pt-6">
@@ -348,7 +351,7 @@
                 <div class="relative flex flex-col md:flex-row md:items-start gap-4 md:gap-6 z-10 fade-in-section" style="transition-delay: 0.1s">
                   <div class="absolute left-[-35px] md:left-[-30px] top-4 w-6 h-6 bg-[#eadecd] border-[4px] border-[#222] rounded-full shadow-[inset_2px_2px_0px_#fff,2px_2px_0px_rgba(0,0,0,0.15)] flex items-center justify-center z-20"><div class="w-[8px] h-[8px] bg-[#b53b2c] rounded-full"></div></div>
                   <div class="mt-2 md:mt-0 flex-shrink-0 bg-[#d6c7b3] border-[2px] border-[#222] p-[4px] shadow-[4px_4px_0px_rgba(0,0,0,0.15)] w-full md:w-[200px] relative z-10">
-                    <div class="bg-[#f5eedf] border-[2px] border-[#222] px-2 py-1.5 flex items-center gap-3 shadow-[inset_2px_2px_0px_#fff,inset_-2px_-2px_0px_#d1c2ac] h-full"><span class="text-xl leading-none">🗓️</span><span class="font-['VT323'] text-[20px] leading-none text-[#222] uppercase font-bold tracking-wide mt-1">EN CURSO <br>(ACTUALIDAD)</span></div>
+                    <div class="bg-[#f5eedf] border-[2px] border-[#222] px-2 py-1.5 flex items-center gap-3 shadow-[inset_2px_2px_0px_#fff,inset_-2px_-2px_0px_#d1c2ac] h-full"><span class="text-xl leading-none"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#000000"><path d="M5,22q-0.83,0-1.41-0.59T3,20V6Q3,5.18 3.59,4.59T5,4H6V2H8V4h8V2h2V4h1q0.83,0 1.41,0.59Q21,5.18 21,6V20q0,0.82-0.59,1.41T19,22H5Zm0-2H19V10H5V20ZM5,8H19V6H5V8ZM5,8V6V8Zm7,6q-0.42,0-0.71-0.29Q11,13.43 11,13t0.29-0.71T12,12t0.71,0.29T13,13t-0.29,0.71T12,14ZM7.29,13.71Q7,13.43 7,13t0.29-0.71T8,12t0.71,0.29T9,13T8.71,13.71T8,14q-0.42,0-0.71-0.29ZM16,14q-0.42,0-0.71-0.29Q15,13.43 15,13t0.29-0.71T16,12q0.43,0 0.71,0.29T17,13t-0.29,0.71T16,14Zm-4,4q-0.42,0-0.71-0.29Q11,17.43 11,17t0.29-0.71T12,16t0.71,0.29T13,17t-0.29,0.71T12,18ZM7.29,17.71Q7,17.43 7,17t0.29-0.71T8,16t0.71,0.29T9,17T8.71,17.71T8,18q-0.42,0-0.71-0.29ZM16,18q-0.42,0-0.71-0.29Q15,17.43 15,17t0.29-0.71T16,16q0.43,0 0.71,0.29T17,17t-0.29,0.71T16,18Z"/></svg></span><span class="font-['VT323'] text-[20px] leading-none text-[#222] uppercase font-bold tracking-wide mt-1">EN CURSO <br>(ACTUALIDAD)</span></div>
                   </div>
                   <div class="flex-grow bg-[#d6c7b3] border-[2px] border-[#222] p-[6px] shadow-[6px_6px_0px_rgba(0,0,0,0.15)] relative z-10 w-full">
                     <div class="bg-[#f5eedf] border-[2px] border-[#222] h-full shadow-[inset_2px_2px_0px_#fff,inset_-2px_-2px_0px_#d1c2ac] relative p-4 pt-6">
@@ -472,7 +475,7 @@
                 <div class="w-full bg-[#d6c7b3] border-[2px] border-[#222] p-[6px] shadow-[8px_8px_0px_rgba(0,0,0,0.15)] flex flex-col relative z-10">
                   <div class="bg-[#16483c] border-[2px] border-[#222] text-white px-2 sm:px-3 h-[38px] flex justify-between items-center mb-[6px] shadow-[inset_2px_2px_0px_rgba(255,255,255,0.15),inset_-2px_-2px_0px_rgba(0,0,0,0.3)] min-w-0">
                     <div class="flex items-center gap-2 font-['VT323'] text-[20px] sm:text-[22px] tracking-wide text-[#f4efe1] mt-[2px] min-w-0">
-                      <span class="bg-[#eadecd] text-[#222] border border-[#222] text-xs px-1 py-[1px] leading-none flex-shrink-0">🖼️</span>
+                      <img src="/src/views/portfolio/icons/Windowsfolder.webp" alt="Visor de Fotos" class="w-5 h-5 object-contain flex-shrink-0"/>
                       <span class="truncate">Visor_Fotos.exe</span>
                     </div>
                     <div class="flex gap-[4px] flex-shrink-0">
@@ -500,8 +503,8 @@
                         <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
                           <span>0{{ currentImageIndex + 1 }} / 0{{ selectedProject.galeria.length }}</span>
                           <div class="flex gap-1">
-                            <button @click="prevImage" class="bg-[#eadabd] border-[2px] border-[#222] text-[#222] w-[20px] h-[20px] flex items-center justify-center font-bold shadow-[1px_1px_0px_rgba(0,0,0,0.5)] active:translate-y-[1px] active:shadow-none cursor-pointer">◀</button>
-                            <button @click="nextImage" class="bg-[#eadabd] border-[2px] border-[#222] text-[#222] w-[20px] h-[20px] flex items-center justify-center font-bold shadow-[1px_1px_0px_rgba(0,0,0,0.5)] active:translate-y-[1px] active:shadow-none cursor-pointer">▶</button>
+                            <button @click="prevImage" class="bg-[#eadabd] border-[2px] border-[#222] text-[#222] w-[20px] h-[20px] flex items-center justify-center font-bold shadow-[1px_1px_0px_rgba(0,0,0,0.5)] active:translate-y-[1px] active:shadow-none cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" height="48px" width="48px" fill="#000000"><path d="M32.75,44l-20-20l20-20l2.8,2.85L18.4,24L35.55,41.15L32.75,44Z"/></svg></button>
+                            <button @click="nextImage" class="bg-[#eadabd] border-[2px] border-[#222] text-[#222] w-[20px] h-[20px] flex items-center justify-center font-bold shadow-[1px_1px_0px_rgba(0,0,0,0.5)] active:translate-y-[1px] active:shadow-none cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" height="48px" width="48px" fill="#000000"><path d="M15.2,43.9l-2.8-2.85L29.55,23.9L12.4,6.75L15.2,3.9l20,20l-20,20Z"/></svg></button>
                           </div>
                         </div>
                       </div>
@@ -551,7 +554,7 @@
                 <div class="w-full bg-[#d6c7b3] border-[2px] border-[#222] p-[6px] shadow-[8px_8px_0px_rgba(0,0,0,0.15)] flex flex-col relative z-10">
                   <div class="bg-[#16483c] border-[2px] border-[#222] text-white px-2 sm:px-3 h-[38px] flex justify-between items-center mb-[6px] shadow-[inset_2px_2px_0px_rgba(255,255,255,0.15),inset_-2px_-2px_0px_rgba(0,0,0,0.3)] min-w-0">
                     <div class="flex items-center gap-2 font-mono text-[12px] sm:text-[14px] tracking-wide text-[#f4efe1] mt-[2px] min-w-0 w-full pr-2">
-                      <span class="bg-[#eadecd] text-[#222] border border-[#222] text-[10px] px-1 h-[14px] flex items-center leading-none mt-[-2px] flex-shrink-0">C:\</span>
+                      <span class="bg-[#eadecd] text-[#222] border border-[#222] text-[10px] px-1 h-[14px] flex items-center leading-none mt-[-2px] flex-shrink-0">Disco</span>
                       <span class="truncate">C:\WINDOWS\system32\cmd.exe</span>
                     </div>
                     <div class="flex gap-[4px] flex-shrink-0">
@@ -681,10 +684,10 @@
           <!-- BOTONES FINALES DE LA VISTA (Fuera del flujo de la línea de tiempo) -->
           <div class="w-full max-w-[900px] mx-auto pl-8 md:pl-0 flex flex-col sm:flex-row gap-4 pt-8 border-t-2 border-dashed border-[#a3957a] fade-in-section">
             <button @click="openExternal(selectedProject.repoUrl)" class="btn-retro-primary font-['VT323'] !text-[24px] !px-8 !py-1.5 flex items-center justify-center gap-2 cursor-pointer outline-none w-full sm:w-auto">
-              <span class="text-[18px] font-sans font-bold">&lt;/&gt;</span> Ver repositorio
+              <span class="text-[18px] font-sans font-bold"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#000000"><path d="M6,17L1,12L6,7L7.4,8.4L3.83,12L7.4,15.6L6,17Zm4.45,3.3l-1.9-0.6l5-16l1.9,0.6l-5,16ZM18,17l-1.4-1.4L20.18,12L16.6,8.4L18,7l5,5l-5,5Z"/></svg></span> Ver repositorio
             </button>
             <button @click="cerrarProyecto" class="btn-retro-secondary font-['VT323'] !text-[24px] !px-8 !py-1.5 flex items-center justify-center gap-2 cursor-pointer outline-none w-full sm:w-auto">
-              <span class="text-[16px]">◀</span> Volver a proyectos
+              <span class="text-[16px]"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#000000"><path d="M7,19V17h7.1q1.57,0 2.74-1T18,13.5T16.84,11T14.1,10H7.8l2.6,2.6L9,14L4,9L9,4l1.4,1.4L7.8,8h6.3q2.43,0 4.16,1.57T20,13.5t-1.74,3.93Q16.53,19 14.1,19H7Z"/></svg></span> Volver a proyectos
             </button>
           </div>
           
@@ -881,7 +884,7 @@
         
         <div class="bg-[#16483c] border-[2px] border-[#222] text-white px-2 sm:px-3 h-[38px] flex justify-between items-center mb-[6px] shadow-[inset_2px_2px_0px_rgba(255,255,255,0.15),inset_-2px_-2px_0px_rgba(0,0,0,0.3)] min-w-0">
           <div class="flex items-center gap-2 font-['VT323'] text-[20px] sm:text-[22px] tracking-wide text-[#f4efe1] mt-[2px] min-w-0">
-            <span class="bg-[#eadecd] text-[#222] border border-[#222] text-xs px-1 py-[1px] leading-none flex-shrink-0">🖼️</span>
+            <img src="/src/views/portfolio/icons/Windowsfolder.webp" alt="Visor de Fotos" class="w-5 h-5 object-contain flex-shrink-0"/>
             <span class="truncate">Visor_Fotos.exe - 0{{ currentImageIndex + 1 }}_IMAGEN.WEBP</span>
           </div>
           <div class="flex gap-[4px] flex-shrink-0">
@@ -894,8 +897,8 @@
         <div class="bg-[#1b433a] border-[2px] border-[#222] shadow-[inset_2px_2px_0px_rgba(255,255,255,0.1),inset_-2px_-2px_0px_rgba(0,0,0,0.3)] flex flex-col relative overflow-hidden">
           <div class="relative flex flex-col items-center justify-center p-4 md:p-8 h-[60vh] md:h-[75vh]">
             
-            <button @click.stop="prevImage" class="absolute left-2 md:left-6 top-1/2 transform -translate-y-1/2 bg-[#eadabd] border-[2px] border-[#222] text-[#222] w-[30px] sm:w-[35px] h-[30px] sm:h-[35px] flex items-center justify-center font-bold shadow-[2px_2px_0px_rgba(0,0,0,0.4)] active:translate-y-[2px] active:shadow-none z-10 cursor-pointer transition-transform hover:scale-110">◀</button>
-            <button @click.stop="nextImage" class="absolute right-2 md:right-6 top-1/2 transform -translate-y-1/2 bg-[#eadabd] border-[2px] border-[#222] text-[#222] w-[30px] sm:w-[35px] h-[30px] sm:h-[35px] flex items-center justify-center font-bold shadow-[2px_2px_0px_rgba(0,0,0,0.4)] active:translate-y-[2px] active:shadow-none z-10 cursor-pointer transition-transform hover:scale-110">▶</button>
+            <button @click.stop="prevImage" class="absolute left-2 md:left-6 top-1/2 transform -translate-y-1/2 bg-[#eadabd] border-[2px] border-[#222] text-[#222] w-[30px] sm:w-[35px] h-[30px] sm:h-[35px] flex items-center justify-center font-bold shadow-[2px_2px_0px_rgba(0,0,0,0.4)] active:translate-y-[2px] active:shadow-none z-10 cursor-pointer transition-transform hover:scale-110"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" height="48px" width="48px" fill="#000000"><path d="M28,34L18,24L28,14V34Z"/></svg></button>
+            <button @click.stop="nextImage" class="absolute right-2 md:right-6 top-1/2 transform -translate-y-1/2 bg-[#eadabd] border-[2px] border-[#222] text-[#222] w-[30px] sm:w-[35px] h-[30px] sm:h-[35px] flex items-center justify-center font-bold shadow-[2px_2px_0px_rgba(0,0,0,0.4)] active:translate-y-[2px] active:shadow-none z-10 cursor-pointer transition-transform hover:scale-110"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" height="48px" width="48px" fill="#000000"><path d="M20,34V14L30,24L20,34Z"/></svg></button>
             
             <div @click.self="closeGalleryModal" class="bg-black border-[3px] border-[#222] w-[95%] sm:w-[85%] h-[85%] flex justify-center items-center shadow-[inset_4px_4px_10px_rgba(0,0,0,0.6),2px_2px_0px_rgba(255,255,255,0.1)] p-2 cursor-pointer group">
                <img @click.stop :src="selectedProject.galeria[currentImageIndex]?.url || selectedProject.imagen" class="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-105" />
@@ -944,7 +947,7 @@ import imgLinkedin from './icons/linkedIn.webp'
 import imgMichiPerfil from './icons/menuInicio_michiFotoPerfil.webp'
 import imgMenuFlangry from './icons/menuInicio_flangryBirds.webp'
 import imgMenuPaint from './icons/menuInicio_paintWithMarVin.webp' 
-import imgMenuCompilador from './icons/menuInicio_compiladorAkirani.webp'
+import imgMenuCompilador from './icons/compiladorakirani.png'
 import imgMenuProyectos from './icons/menuInicio_proyectos.webp'
 import imgMenuTecnologias from './icons/menuInicio_tecnologias.webp'
 import imgMenuSobreMi from './icons/menuInicio_sobreMi.webp'
@@ -993,14 +996,13 @@ const handleScroll = async (id) => {
 }
 
 const descargarCV = () => {
-  const pdfRuta = '/cv_temporal.pdf' 
+  const pdfRuta = `${import.meta.env.BASE_URL}Marco_Gonzalez_CV.pdf`
   const link = document.createElement('a')
   link.href = pdfRuta
-  link.download = 'Marco_Vinicio_CV.pdf'
+  link.download = 'Marco_Gonzalez_CV.pdf'
   document.body.appendChild(link)
   link.click()
-  document.body.removeChild(link)
-  alert('Iniciando descarga del CV... (Asegúrate de tener el PDF en la carpeta public)')
+  link.remove()
 }
 
 const openExternal = (url) => {

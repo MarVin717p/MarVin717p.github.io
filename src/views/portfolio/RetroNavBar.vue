@@ -11,7 +11,7 @@
           <!-- Lado Izquierdo -->
           <div v-if="projectMode" class="flex items-center">
             <button @click="$emit('close-project')" class="bg-[#eadabd] border-[2px] border-[#222] font-sans font-bold text-[11px] px-2 py-[2px] shadow-[inset_1px_1px_0px_#fff,inset_-1px_-1px_0px_#a19076] active:shadow-[inset_1px_1px_0_#a19076,inset_-1px_-1px_0_#fff] outline-none cursor-pointer flex items-center gap-1 hover:bg-[#d6c7b3]">
-              <span>◀</span> Volver a proyectos
+              <span><svg xmlns="http://www.w3.org/2000/svg" viewBox="1 1 18 18" height="18px" width="18px" fill="#000000"><path d="M6,16V14.5h6q1.04,0 1.77-0.73T14.5,12t-0.73-1.77T12,9.5H6.88l1.94,1.94L7.75,12.5L4,8.75L7.75,5L8.81,6.06L6.88,8H12q1.67,0 2.83,1.17T16,12t-1.17,2.83T12,16H6Z"/></svg></span> Volver a proyectos
             </button>
           </div>
           <div v-else class="flex items-center gap-1">
